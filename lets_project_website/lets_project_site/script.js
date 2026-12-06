@@ -1,0 +1,6 @@
+const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),openBtn=document.getElementById('menuOpen'),closeBtn=document.getElementById('menuClose');
+function openMenu(){drawer.classList.add('open');scrim.classList.add('open');openBtn.setAttribute('aria-expanded','true')}
+function closeMenu(){drawer.classList.remove('open');scrim.classList.remove('open');openBtn.setAttribute('aria-expanded','false')}
+openBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);scrim.addEventListener('click',closeMenu);
+function showPage(){let id=(location.hash||'#home').slice(1);if(!['home','notices','updates','store'].includes(id))id='home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));closeMenu();window.scrollTo({top:0,behavior:'instant'})}
+window.addEventListener('hashchange',showPage);document.querySelectorAll('.drawer a[data-page]').forEach(a=>a.addEventListener('click',()=>setTimeout(showPage,0)));showPage();
