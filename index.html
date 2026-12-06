@@ -97,6 +97,69 @@
     </section>
   </main>
   <footer>LET'S PROJECT <span>·</span> PROJECT GAME PLATFORM</footer>
+  
   <script src="script.js"></script>
+
+  <script type="module">
+    import { db } from "./firebase.js";
+    import {
+      collection,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    function loadPosts(collectionName, elementId, emptyMessage) {
+      const target = document.getElementById(elementId);
+
+      const q = query(
+        collection(db, collectionName),
+        orderBy("createdAt", "desc")
+      );
+
+      onSnapshot(q, (snapshot) => {
+        target.replaceChildren();
+
+        if (snapshot.empty) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = emptyMessage;
+          target.appendChild(empty);
+          return;
+        }
+
+        snapshot.forEach((item) => {
+          const data = item.data();
+
+          const article = document.createElement("article");
+          article.className = "post-card";
+
+          const title = document.createElement("h2");
+          title.textContent = data.title || "제목 없음";
+
+          const content = document.createElement("p");
+          content.textContent = data.content || "";
+
+          article.append(title, content);
+          target.appendChild(article);
+        });
+      }, (error) => {
+        target.textContent = "게시글을 불러오지 못했습니다.";
+        console.error(error);
+      });
+    }
+
+    loadPosts(
+      "notices",
+      "noticeList",
+      "등록된 공지사항이 없습니다."
+    );
+
+    loadPosts(
+      "updates",
+      "updateList",
+      "등록된 업데이트가 없습니다."
+    );
+  </script>
 </body>
 </html>
