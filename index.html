@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>LET'S PROJECT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="menuOpen" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#home" aria-label="LET'S PROJECT 홈">
+      <img src="assets/project-logo.png" alt="Project 로고">
+    </a>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <nav class="drawer" id="drawer" aria-label="주 메뉴">
+    <div class="drawer-head">
+      <strong>LET'S PROJECT</strong>
+      <button class="close-button" id="menuClose" aria-label="메뉴 닫기">×</button>
+    </div>
+    <a href="#notices" data-page="notices">공지사항</a>
+    <a href="#updates" data-page="updates">업데이트 내용</a>
+    <a href="#store" data-page="store">WILDLANDS RP 구매</a>
+    <a href="https://discord.gg/hk8rbJJQx9" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+    <a href="https://open.kakao.com/o/gF8oR6Xi" target="_blank" rel="noopener noreferrer">오픈채팅방 ↗</a>
+    <div class="drawer-foot">PROJECT · GAME PLATFORM</div>
+  </nav>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero-slideshow" aria-hidden="true">
+        <div class="hero-shot shot-one"></div>
+        <div class="hero-shot shot-two"></div>
+        <div class="hero-shot shot-three"></div>
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">LET'S PROJECT PRESENTS</p>
+        <h1>PROJECT</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-meta">2025. 7. 12 첫 출시</p>
+        <p class="hero-meta">개발자: 김지후</p>
+        <a class="scroll-hint" href="#notices">EXPLORE <span>↓</span></a>
+      </div>
+    </section>
+
+    <section class="page content-page" id="notices">
+      <div class="page-heading"><p class="eyebrow">PROJECT BOARD</p><h1>공지사항</h1><p>LET'S PROJECT의 주요 안내를 확인하세요.</p></div>
+      <div id="noticeList" class="post-list"><div class="empty-state">등록된 공지사항이 없습니다.</div></div>
+      <p class="admin-note">관리자 작성·수정 기능은 보안 인증 서버 연결 후 활성화됩니다.</p>
+    </section>
+
+    <section class="page content-page" id="updates">
+      <div class="page-heading"><p class="eyebrow">WHAT'S NEW</p><h1>업데이트 내용</h1><p>사이트와 게임의 새로운 소식을 확인하세요.</p></div>
+      <div id="updateList" class="post-list"><div class="empty-state">등록된 업데이트가 없습니다.</div></div>
+      <p class="admin-note">관리자 작성·수정 기능은 보안 인증 서버 연결 후 활성화됩니다.</p>
+    </section>
+
+    <section class="page content-page store-page" id="store">
+      <div class="page-heading"><p class="eyebrow">WILDLANDS RP STORE</p><h1>RP 구매</h1><p>구매 전 주의사항과 가격을 확인해주세요.</p></div>
+      <img class="notice-art" src="assets/rp-notice.png" alt="WILDLANDS RP 구매 주의사항">
+      <div class="store-section">
+        <h2>WILDLANDS RP STORE</h2>
+        <p class="section-sub">기본 가격</p>
+        <div class="price-table">
+          <div class="price-row price-head"><span>RP</span><span>가격</span></div>
+          <div class="price-row"><span>100 RP</span><strong>900원</strong></div>
+          <div class="price-row"><span>300 RP</span><strong>2,500원</strong></div>
+          <div class="price-row"><span>500 RP</span><strong>3,900원</strong></div>
+          <div class="price-row"><span>1,000 RP</span><strong>6,900원</strong></div>
+          <div class="price-row"><span>2,000 RP</span><strong>9,900원</strong></div>
+          <div class="price-row"><span>5,000 RP</span><strong>19,900원</strong></div>
+        </div>
+      </div>
+      <div class="store-section sale-section">
+        <div class="sale-title"><div><h2>WILDLANDS RP STORE</h2><p class="section-sub">오픈 기념 특별 할인</p></div><span class="sale-badge">30% SALE</span></div>
+        <div class="price-table">
+          <div class="price-row price-head"><span>RP</span><span>할인 가격</span></div>
+          <div class="price-row"><span>100 RP</span><strong>630원</strong></div>
+          <div class="price-row"><span>300 RP</span><strong>1,750원</strong></div>
+          <div class="price-row"><span>500 RP</span><strong>2,730원</strong></div>
+          <div class="price-row"><span>1,000 RP</span><strong>4,830원</strong></div>
+          <div class="price-row"><span>2,000 RP</span><strong>6,930원</strong></div>
+          <div class="price-row"><span>5,000 RP</span><strong>13,930원</strong></div>
+        </div>
+      </div>
+      <div class="purchase-callout">
+        <p>구매시 갠톡 혹은 문의, 갠뎀 넣어주세요!</p>
+        <small>구매 전 주의사항을 확인하고 보호자 동의 후 진행해주세요.</small>
+        <a href="https://open.kakao.com/o/gF8oR6Xi" target="_blank" rel="noopener noreferrer">오픈채팅방 문의하기 ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer>LET'S PROJECT <span>·</span> PROJECT GAME PLATFORM</footer>
+  <script src="script.js"></script>
+</body>
+</html>
